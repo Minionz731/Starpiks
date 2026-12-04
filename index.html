@@ -482,6 +482,28 @@ a{color:inherit;text-decoration:none}
 .tile img{opacity:.94;transition:opacity .4s,transform .8s cubic-bezier(.2,.7,.2,1)}
 .tile:hover img{opacity:1;transform:scale(1.03)}
 
+/* ---------- prices ---------- */
+.price-sec{padding-top:clamp(64px,9vw,130px);padding-bottom:clamp(64px,9vw,130px);border-top:1px solid var(--line)}
+.price-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:18px}
+.price-head h2{font-size:clamp(24px,3.2vw,44px)}
+.price-intro{margin-top:16px;color:var(--muted);max-width:56ch}
+.price-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,4.5vw,76px);margin-top:clamp(36px,5vw,64px)}
+.price-col h3{font-size:clamp(22px,2.4vw,32px)}
+.price-col>p{margin-top:8px;color:var(--muted);font-size:13.5px;max-width:44ch}
+.ptable{width:100%;border-collapse:collapse;margin-top:22px;font-size:14px}
+.ptable th{font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--faint);font-weight:600;text-align:right;padding:0 0 10px}
+.ptable th:first-child{text-align:left}
+.ptable td{padding:12px 0;border-top:1px solid var(--line);vertical-align:baseline}
+.ptable td.n{text-align:right;white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:16px;padding-left:16px}
+.ptable small{display:block;color:var(--faint);font-size:12px;margin-top:2px}
+.ptable tr:last-child td{border-bottom:1px solid var(--line)}
+.pnote{margin-top:14px;font-size:12.5px;color:var(--faint)}
+.price-terms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin-top:clamp(40px,5vw,72px)}
+.price-terms div{border-top:1px solid var(--line);padding-top:14px}
+.price-terms b{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+.price-terms span{font-size:13px;color:var(--muted)}
+.price-dl{display:flex;gap:10px;flex-wrap:wrap;margin-top:clamp(28px,3.5vw,44px)}
+
 /* ---------- contact ---------- */
 .contact{position:relative;overflow:hidden;padding:clamp(72px,10vw,150px) 0 clamp(56px,7vw,110px)}
 .contact>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.2}
@@ -514,6 +536,8 @@ footer{padding-top:clamp(38px,5vw,64px);padding-bottom:34px}
 }
 @media (max-width:860px){
   .work{columns:2}
+  .price-grid{grid-template-columns:1fr}
+  .price-terms{grid-template-columns:1fr 1fr}
   .principles{grid-template-columns:1fr;gap:0}
   .principle{padding:14px 0}
   .principle:last-child{border-bottom:1px solid var(--line)}
@@ -525,6 +549,7 @@ footer{padding-top:clamp(38px,5vw,64px);padding-bottom:34px}
   .g3{grid-template-columns:1fr 1fr}
   .hero{min-height:92svh}
   .btn{padding:13px 20px;font-size:12.5px}
+  .price-terms{grid-template-columns:1fr}
 }
 @media (max-width:430px){
   .nav-links{gap:13px}
@@ -545,6 +570,7 @@ footer{padding-top:clamp(38px,5vw,64px);padding-bottom:34px}
   <div class="nav-links">
     <a class="hide-xs" href="#services">Services</a>
     <a href="#work">Work</a>
+    <a href="#prices">Prices</a>
     <a class="hide-xs" href="#contact">Contact</a>
     <a class="book" href="https://wa.me/+27674682239?text=Hello%20starpikx" target="_blank" rel="noopener">Book us</a>
   </div>
@@ -560,10 +586,10 @@ footer{padding-top:clamp(38px,5vw,64px);padding-bottom:34px}
     <span class="label">Johannesburg · South Africa</span>
     <h1 class="display">The event studio you can <em>actually rely on.</em></h1>
     <div class="hero-foot">
-      <p>Photography and video for conferences, galas, corporate functions, weddings and brand activations. We deliver exactly what we say — exactly when we say it.</p>
+      <p>Photography and video for corporate events, launches, private parties and portraits. Trusted on a 300-guest Telkom event and the AMPD Studios masterclass. Photos in 48 hours, video in 4 days.</p>
       <div class="actions">
         <a class="btn btn-solid" href="#work">See our work</a>
-        <a class="btn btn-ghost" href="#services">What we do</a>
+        <a class="btn btn-ghost" href="#prices">See prices</a>
       </div>
     </div>
     <div class="hero-meta">
@@ -588,7 +614,7 @@ footer{padding-top:clamp(38px,5vw,64px);padding-bottom:34px}
     </div>
     <div class="principle">
       <h4>Delivered on time</h4>
-      <p>Same-week priority editing available, with the delivery date fixed up front.</p>
+      <p>Edited photos within 48 hours and video within 4 days, with the date fixed up front.</p>
     </div>
   </div>
 </section>
@@ -689,18 +715,74 @@ footer{padding-top:clamp(38px,5vw,64px);padding-bottom:34px}
     <a href="https://starpikx-productions.pixieset.com/portfolio/" target="_blank" rel="noopener">Full portfolio →</a>
   </div>
   <div class="work">
-    <div class="tile"><img loading="lazy" decoding="async" src="assets/img/wed-04.jpg" alt="Bride in a beaded veil backlit by the setting sun"></div>
     <div class="tile"><img loading="lazy" decoding="async" src="assets/img/gala-hall-01.jpg" alt="A gala dinner hall lit in blue, set for a corporate awards evening"></div>
-    <div class="tile"><img loading="lazy" decoding="async" src="assets/img/photo-02.jpg" alt="Full-length portrait of a woman in a leopard-print suit on a studio set"></div>
-    <div class="tile"><img loading="lazy" decoding="async" src="assets/img/wed-06.jpg" alt="Guests clinking champagne glasses under warm bokeh lights"></div>
-    <div class="tile"><img loading="lazy" decoding="async" src="assets/img/photo-15.jpg" alt="Couple in traditional blue attire walking beneath a willow tree"></div>
-    <div class="tile"><img loading="lazy" decoding="async" src="assets/img/gala-room-01.jpg" alt="Guest raising a phone to film during a gala dinner"></div>
-    <div class="tile"><img loading="lazy" decoding="async" src="assets/img/wed-07.jpg" alt="Newlyweds during their first dance under warm festoon lighting"></div>
-    <div class="tile"><img loading="lazy" decoding="async" src="assets/img/photo-21.jpg" alt="Street portrait of a man leaning against a concrete wall"></div>
-    <div class="tile"><img loading="lazy" decoding="async" src="assets/img/photo-19.jpg" alt="Two guests posing together on a red media wall"></div>
-    <div class="tile"><img loading="lazy" decoding="async" src="assets/img/wed-03.jpg" alt="Bride walking toward the ceremony arch, seen past a camera operator"></div>
+    <div class="tile"><img loading="lazy" decoding="async" src="assets/img/photo-11.jpg" alt="Studio portrait of a woman in a red suit against a dark backdrop"></div>
+    <div class="tile"><img loading="lazy" decoding="async" src="assets/img/gala-awards-01.jpg" alt="Award recipient holding a certificate between two presenters on stage"></div>
+    <div class="tile"><img loading="lazy" decoding="async" src="assets/img/photo-23.jpg" alt="Host in a green jacket speaking into a microphone at a summit"></div>
+    <div class="tile"><img loading="lazy" decoding="async" src="assets/img/wed-08.jpg" alt="A couple dipping during their first dance in a cloud of low-lying fog"></div>
+    <div class="tile"><img loading="lazy" decoding="async" src="assets/img/photo-13.jpg" alt="Studio portrait of a man in a white knit shirt on a light backdrop"></div>
+    <div class="tile"><img loading="lazy" decoding="async" src="assets/img/photo-01.jpg" alt="Two hosts mid-conversation on a masterclass set"></div>
+    <div class="tile"><img loading="lazy" decoding="async" src="assets/img/photo-08.jpg" alt="Drummer performing live under projected lights"></div>
+    <div class="tile"><img loading="lazy" decoding="async" src="assets/img/photo-12.jpg" alt="Studio portrait of a woman in black on a light grey backdrop"></div>
+    <div class="tile"><img loading="lazy" decoding="async" src="assets/img/photo-09.jpg" alt="Three guests posing together on a broadcast media wall"></div>
+    <div class="tile"><img loading="lazy" decoding="async" src="assets/img/portrait-sj-01.jpg" alt="Portrait of a man laughing on a phone call at a floodlit sports field"></div>
     <div class="tile"><img loading="lazy" decoding="async" src="assets/img/photo-03.jpg" alt="Two guests holding a glass trophy at an awards ceremony"></div>
-    <div class="tile"><img loading="lazy" decoding="async" src="assets/img/photo-04.jpg" alt="Speaker seated on stage at a summit"></div>
+    <div class="tile"><img loading="lazy" decoding="async" src="assets/img/wed-06.jpg" alt="Guests clinking champagne glasses under warm bokeh lights"></div>
+    <div class="tile"><img loading="lazy" decoding="async" src="assets/img/photo-02.jpg" alt="Full-length portrait of a woman in a leopard-print suit on a studio set"></div>
+    <div class="tile"><img loading="lazy" decoding="async" src="assets/img/gala-panel-01.jpg" alt="Panel of guests seated on stage applauding at a corporate awards evening"></div>
+  </div>
+</section>
+
+<!-- PRICES -->
+<section id="prices" class="wrap price-sec">
+  <div class="price-head">
+    <h2 class="display">Prices</h2>
+    <span class="label">Rates 2026</span>
+  </div>
+  <p class="price-intro">One clear price for everyone. Every booking is delivered to a private online gallery: photos within 48 hours, video within 4 days.</p>
+
+  <div class="price-grid">
+    <div class="price-col">
+      <h3 class="display">Events</h3>
+      <p>Corporate events, launches and private parties. Half day is up to 4 hours, full day up to 8.</p>
+      <table class="ptable">
+        <thead><tr><th></th><th>Half day</th><th>Full day</th></tr></thead>
+        <tbody>
+          <tr><td>Photography<small>80–100 / 160–200 edited images</small></td><td class="n">R5,000</td><td class="n">R10,000</td></tr>
+          <tr><td>Videography<small>Highlight video / full video + reel</small></td><td class="n">R5,500</td><td class="n">R11,000</td></tr>
+          <tr><td>Photo + video<small>Save R500 / R1,000</small></td><td class="n">R10,000</td><td class="n">R20,000</td></tr>
+        </tbody>
+      </table>
+      <p class="pnote">Extra hours: R800 photo, R1,000 video, R1,800 both. Running events every month? Ask about our Event Partner plan.</p>
+    </div>
+
+    <div class="price-col">
+      <h3 class="display">Portraits &amp; shoots</h3>
+      <p>Graduations, matric dances, couples, families, album covers and artist shoots. Book as many hours as you need.</p>
+      <table class="ptable">
+        <thead><tr><th></th><th>First hour</th><th>Extra hour</th></tr></thead>
+        <tbody>
+          <tr><td>Studio photo shoot<small>Studio and lighting included</small></td><td class="n">R3,000</td><td class="n">R1,300</td></tr>
+          <tr><td>Location photo shoot<small>A venue or place of your choice</small></td><td class="n">R2,500</td><td class="n">R1,000</td></tr>
+          <tr><td>Videography<small>Length agreed at booking</small></td><td class="n">R3,000</td><td class="n">R1,500</td></tr>
+          <tr><td>Photo + video<small>R500 less than booking separately</small></td><td class="n">R5,000</td><td class="n">R2,500</td></tr>
+        </tbody>
+      </table>
+      <p class="pnote">Every photo shoot includes 20–25 edited images per hour.</p>
+    </div>
+  </div>
+
+  <div class="price-terms">
+    <div><b>50% deposit</b><span>Paid at least 3 days before the shoot. Your date is held once it lands.</span></div>
+    <div><b>Balance on the day</b><span>The rest is paid on the day of the shoot.</span></div>
+    <div><b>Transport</b><span>R400 within Johannesburg, quoted for anywhere further.</span></div>
+    <div><b>Cancellations</b><span>Cancel 7 or more days out and your deposit is refunded.</span></div>
+  </div>
+
+  <div class="price-dl">
+    <a class="btn btn-solid" href="https://wa.me/+27674682239?text=Hello%20starpikx%2C%20I%27d%20like%20to%20book" target="_blank" rel="noopener">Book on WhatsApp</a>
+    <a class="btn btn-ghost" href="assets/docs/Starpikx-Event-Rates-2026.pdf" target="_blank" rel="noopener">Event rate card (PDF)</a>
+    <a class="btn btn-ghost" href="assets/docs/Starpikx-Portrait-Rates-2026.pdf" target="_blank" rel="noopener">Portrait rate card (PDF)</a>
   </div>
 </section>
 
@@ -710,11 +792,11 @@ footer{padding-top:clamp(38px,5vw,64px);padding-bottom:34px}
   <div class="contact-veil"></div>
   <div class="wrap contact-in">
     <span class="label">Let's work</span>
-    <h2 class="display">Have an event coming up?</h2>
-    <p>Tell us the date and what you need. We'll send you availability and a package that fits — then handle the rest.</p>
+    <h2 class="display">Have a date in mind?</h2>
+    <p>Tell us the date and what you need. We'll confirm availability and send your quote within 24 hours of a quick call.</p>
     <div class="actions">
       <a class="btn btn-solid" href="https://wa.me/+27674682239?text=Hello%20starpikx" target="_blank" rel="noopener">Book on WhatsApp</a>
-      <a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSdUv8-cuLY0LQPEVRApOEcVfknybvK8B9JpWGvIYlWNxXhN0Q/viewform" target="_blank" rel="noopener">Inquire about pricing</a>
+      <a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSdUv8-cuLY0LQPEVRApOEcVfknybvK8B9JpWGvIYlWNxXhN0Q/viewform" target="_blank" rel="noopener">Request a quote</a>
     </div>
     <div class="contact-rows">
       <a class="crow" href="mailto:bookings@starpikx.com"><span>Email</span><span>bookings@starpikx.com</span></a>
